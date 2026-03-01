@@ -1,0 +1,29 @@
+{% extends "assets/base.html" %}
+
+{% block content %}
+    <h1>Maintenance Log for: {{ asset.name }}</h1>
+    <a href="{% url 'asset-list' %}" class="btn btn-secondary mb-3">Back to Assets</a>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Service Date</th>
+                <th>Description</th>
+                <th>Cost</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for log in maintenance_logs %}
+            <tr>
+                <td>{{ log.service_date|date:"M d, Y" }}</td>
+                <td>{{ log.description }}</td>
+                <td>${{ log.cost }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" class="text-center">No maintenance records found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
